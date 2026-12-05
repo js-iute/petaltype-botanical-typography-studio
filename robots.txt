@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://petaltype.vercel.app/sitemap.xml
