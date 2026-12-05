@@ -24,6 +24,8 @@ python3 -m http.server 8000
 
 Open [http://localhost:8000](http://localhost:8000). The soundtrack is stored at `assets/music.mp3`. Browsers may require a click or key press before they allow audio playback.
 
+When hosted on Vercel, enable **Web Analytics** in the project's Analytics dashboard to collect page views. The integration uses Vercel's static HTML script and does not add a build step or package dependency.
+
 ## Export notes
 
 PNG and SVG exports use the selected canvas size. WebM export uses fixed-timestamp VP8 encoding when supported by the browser; otherwise the app reports that the browser cannot encode the video. The PNG frame sequence is available as another way to render motion.
@@ -43,4 +45,3 @@ PNG and SVG exports use the selected canvas size. WebM export uses fixed-timesta
 ## Technology
 
 PetalType is a zero-dependency browser app built with HTML, CSS, JavaScript, Canvas 2D, and SVG.
-
