@@ -12,6 +12,7 @@ PetalType turns a phrase into a small animated garden. Type letters to grow vine
 - Copy a recipe link to share and recreate a composition.
 - Listen to the included looping soundtrack, with a music toggle.
 
+petaltype.vercel.app
 ## Run locally
 
 PetalType has no build step or package dependencies. Serve the project directory over HTTP:
