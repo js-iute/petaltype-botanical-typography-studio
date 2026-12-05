@@ -1,0 +1,29 @@
+# PetalType Studio Notes
+
+PetalType is a standalone botanical typography studio. It grows plant forms around typed letters and lets people compose, animate, export, and share a phrase-based artwork.
+
+## Product goals
+
+- Keep the experience immediate: typing grows the design without a setup flow.
+- Give people hands-on control over typography, plants, color, and movement.
+- Make the finished artwork easy to export and share as a reproducible recipe.
+- Keep the app lightweight and usable as a static website.
+
+## How it is built
+
+The app lives in `index.html` and has no package or build dependencies. Canvas 2D renders the live composition and animation. SVG export draws vector paths, while browser APIs produce PNG, WebM, and frame-sequence downloads. Recipe settings are encoded into a URL hash so a shared link can restore the same seeded composition.
+
+The looping soundtrack is the local file `assets/music.mp3`. Playback starts when the browser allows it, and the sound toggle pauses or resumes it.
+
+## Main controls
+
+- **Grow:** type letters to develop a botanical wordmark.
+- **Compose:** enter a phrase, choose a motion and garden style, and adjust the artwork.
+- **Motion preview:** play, pause, or scrub the animation and set reveal duration.
+- **Exports:** save PNG, vector SVG, WebM, or a PNG frame sequence.
+- **Recipe link:** copy the current composition settings into a shareable URL.
+
+## Development
+
+Serve the project directory locally with `python3 -m http.server 8000`, then open `http://localhost:8000`. The app is static and can be hosted on any static web host.
+
