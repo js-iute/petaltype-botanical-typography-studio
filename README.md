@@ -24,7 +24,7 @@ cd petaltype-botanical-typography-studio
 python3 -m http.server 8000
 ```
 
-Open [http://localhost:8000](http://localhost:8000). PetalType's original, Romantic-era-inspired piano loop is stored at `assets/music.wav`; it never autoplays and starts only when the music toggle is pressed. Browsers with Web Audio support apply a gentle fade-in with 2x gain; other browsers play at their normal maximum level.
+Open [http://localhost:8000](http://localhost:8000). PetalType's original, Romantic-era-inspired piano loop is stored at `assets/music.wav`; music is off by default, and the music toggle starts or stops it. Playback pauses while the page is hidden and resumes when it becomes visible again if music is still enabled. Browsers with Web Audio support apply a gentle fade-in with 2x gain; other browsers play at their normal maximum level.
 
 The site uses Google Analytics and Vercel Web Analytics for usage metrics. See the [analytics disclosure](about.html#site-analytics) for details.
 
