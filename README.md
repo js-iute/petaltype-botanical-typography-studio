@@ -8,7 +8,7 @@ PetalType turns a phrase into a small animated garden. Type letters to grow vine
 - Adjust type scale, letter spacing, flower size, plant density, sway, speed, and reveal timing.
 - Choose from seasonal colorways and three garden styles.
 - Preview, pause, and scrub motion; drag flowers to rearrange the composition.
-- Export artwork as PNG or vector SVG, and motion as WebM or a PNG frame sequence.
+- Export artwork as PNG or vector SVG, and motion as MP4 or a PNG frame sequence.
 - Copy a recipe link to share and recreate a composition.
 - Listen to the included looping soundtrack, with a music toggle.
 
@@ -30,13 +30,14 @@ When hosted on Vercel, enable **Web Analytics** in the project's Analytics dashb
 
 ## Export notes
 
-PNG and SVG exports use the selected canvas size. WebM export uses fixed-timestamp VP8 encoding when supported by the browser; otherwise the app reports that the browser cannot encode the video. The PNG frame sequence is available as another way to render motion.
+PNG and SVG exports use the selected canvas size. MP4 export uses fixed-timestamp H.264 encoding when supported by the browser; otherwise the app reports that MP4 is unavailable and the PNG frame sequence remains available.
 
 ## Project structure
 
 ```text
 .
 ├── assets/
+│   ├── mp4-muxer.js
 │   └── music.mp3
 ├── docs/
 │   └── project-notes/
