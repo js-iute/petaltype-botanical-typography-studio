@@ -24,9 +24,9 @@ cd petaltype-botanical-typography-studio
 python3 -m http.server 8000
 ```
 
-Open [http://localhost:8000](http://localhost:8000). The soundtrack is stored at `assets/music.mp3`. Browsers may require a click or key press before they allow audio playback.
+Open [http://localhost:8000](http://localhost:8000). PetalType's original looping melody is stored at `assets/music.wav`; it never autoplays and starts only when the music toggle is pressed. Browsers with Web Audio support apply a gentle fade-in with 2x gain; other browsers play at their normal maximum level.
 
-When hosted on Vercel, enable **Web Analytics** in the project's Analytics dashboard to collect page views. The integration uses Vercel's static HTML script and does not add a build step or package dependency.
+The site uses Google Analytics and Vercel Web Analytics for usage metrics. See the [analytics disclosure](about.html#site-analytics) for details.
 
 ## Export notes
 
@@ -38,7 +38,9 @@ PNG and SVG exports use the selected canvas size. MP4 export uses fixed-timestam
 .
 ├── assets/
 │   ├── mp4-muxer.js
-│   └── music.mp3
+│   └── music.wav
+├── scripts/
+│   └── generate_music.py
 ├── docs/
 │   └── project-notes/
 │       └── petaltype-studio.md

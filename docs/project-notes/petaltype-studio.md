@@ -13,7 +13,7 @@ PetalType is a standalone botanical typography studio. It grows plant forms arou
 
 The app lives in `index.html` and has no package or build dependencies. Canvas 2D renders the live composition and animation. SVG export draws vector paths, while browser APIs produce PNG, H.264 MP4, and frame-sequence downloads. MP4 export uses a small local ISO BMFF muxer and requires browser H.264 encoding support; the PNG frame sequence remains available when it is unsupported. Recipe settings are encoded into a URL hash so a shared link can restore the same seeded composition.
 
-The looping soundtrack is the local file `assets/music.mp3`. Playback starts when the browser allows it, and the sound toggle pauses or resumes it.
+The original, generated melody is `assets/music.wav`; `scripts/generate_music.py` recreates it using only Python's standard library. Music never autoplays: the explicit sound toggle starts or pauses it. Browsers with Web Audio support use a fade-in and 2x gain; other browsers fall back to the normal media volume.
 
 ## Main controls
 
@@ -26,4 +26,3 @@ The looping soundtrack is the local file `assets/music.mp3`. Playback starts whe
 ## Development
 
 Serve the project directory locally with `python3 -m http.server 8000`, then open `http://localhost:8000`. The app is static and can be hosted on any static web host.
-
