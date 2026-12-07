@@ -46,3 +46,20 @@ test('rejects missing decoder configuration and invalid timestamps', () => {
   assert.throws(() => muxH264({ samples, width: 320, height: 240, fps: 30 }), /decoder configuration/i);
   assert.throws(() => muxH264({ samples: [samples[0], { ...samples[1], timestamp: 0 }], decoderConfig, width: 320, height: 240, fps: 30 }), /timestamp/i);
 });
+
+test('preserves encoder order and writes composition offsets for reordered H.264 frames', async () => {
+  const reordered = [
+    { timestamp: 0, duration: 33333, type: 'key', data: Uint8Array.from([0, 0, 0, 2, 101, 1]) },
+    { timestamp: 66667, duration: 33333, type: 'delta', data: Uint8Array.from([0, 0, 0, 2, 65, 3]) },
+    { timestamp: 33333, duration: 33334, type: 'delta', data: Uint8Array.from([0, 0, 0, 2, 65, 2]) },
+  ];
+  const buffer = await muxH264({ samples: reordered, decoderConfig, width: 320, height: 240, fps: 30 }).arrayBuffer();
+  const types = boxTypes(buffer);
+  assert.ok(types.includes('ctts'), 'composition-time offsets are required for reordered frames');
+  const bytes = new Uint8Array(buffer);
+  const typeOffset = bytes.findIndex((byte, index) => byte === 99 && bytes[index + 1] === 116 && bytes[index + 2] === 116 && bytes[index + 3] === 115);
+  assert.ok(typeOffset >= 0);
+  assert.equal(bytes[typeOffset + 4], 1, 'ctts version 1 stores signed composition offsets');
+  assert.equal(new DataView(buffer).getUint32(typeOffset + 8), 3, 'the offset table has one run per distinct offset');
+  assert.equal(new DataView(buffer).getInt32(typeOffset + 12 + 4 + 4 + 4 + 4 + 4), -1, 'the final presentation offset is signed');
+});

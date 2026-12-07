@@ -24,16 +24,16 @@
     if (!Array.isArray(samples) || samples.length === 0) throw new Error('No encoded H.264 frames were produced');
     if (!(decoderConfig instanceof Uint8Array) || decoderConfig.length < 7) throw new Error('H.264 decoder configuration is missing or invalid');
     if (!Number.isInteger(width) || width < 1 || !Number.isInteger(height) || height < 1 || !Number.isInteger(fps) || fps < 1) throw new Error('Invalid MP4 dimensions or frame rate');
-    const ordered = samples.slice().sort((a, b) => a.timestamp - b.timestamp);
-    for (let i = 0; i < ordered.length; i++) {
-      const sample = ordered[i];
-      if (!Number.isFinite(sample.timestamp) || !Number.isFinite(sample.duration) || sample.duration <= 0 || !(sample.data instanceof Uint8Array) || !sample.data.length) throw new Error('Invalid H.264 sample');
-      if (i && sample.timestamp <= ordered[i - 1].timestamp) throw new Error('H.264 frames have duplicate or invalid timestamps');
+    const ordered = samples.slice();
+    const count = ordered.length, presentationTicks = new Set();
+    for (const sample of ordered) {
+      if (!Number.isFinite(sample.timestamp) || sample.timestamp < 0 || !Number.isFinite(sample.duration) || sample.duration <= 0 || !(sample.data instanceof Uint8Array) || !sample.data.length) throw new Error('Invalid H.264 sample');
+      const tick = Math.round(sample.timestamp * fps / 1e6);
+      if (tick < 0 || tick >= count || presentationTicks.has(tick)) throw new Error('H.264 frames have duplicate or invalid timestamps');
+      presentationTicks.add(tick);
     }
-    if (Math.abs(ordered[0].timestamp) > 1) throw new Error('H.264 timestamps must begin at zero');
+    if (presentationTicks.size !== count || Math.abs(ordered[0].timestamp) > 1) throw new Error('H.264 timestamps must cover the clip from zero');
     if (ordered[0].type !== 'key') throw new Error('The first H.264 frame must be a keyframe');
-
-    const count = ordered.length;
     const durationMs = Math.round(count * 1000 / fps);
     const ftyp = box('ftyp', ascii('isom'), u32(0x200), ascii('isomiso2avc1mp41'));
     const mediaData = bytes(...ordered.map(sample => sample.data));
@@ -59,7 +59,15 @@
     const stco = fullBox('stco', 0, 0, u32(1), u32(chunkOffset));
     const keyframes = ordered.map((sample, index) => sample.type === 'key' ? index + 1 : 0).filter(Boolean);
     const stss = fullBox('stss', 0, 0, u32(keyframes.length), ...keyframes.map(u32));
-    const stbl = box('stbl', stsd, stts, stsc, stsz, stco, stss);
+    const compositionRuns = [];
+    ordered.forEach((sample, index) => {
+      const offset = Math.round(sample.timestamp * fps / 1e6) - index, previous = compositionRuns.at(-1);
+      if (previous && previous.offset === offset) previous.count++;
+      else compositionRuns.push({ count: 1, offset });
+    });
+    const hasCompositionOffsets = compositionRuns.some(run => run.offset !== 0);
+    const ctts = hasCompositionOffsets ? fullBox('ctts', 1, 0, u32(compositionRuns.length), ...compositionRuns.flatMap(run => [u32(run.count), u32(run.offset)])) : null;
+    const stbl = box('stbl', stsd, stts, stsc, stsz, stco, stss, ...(ctts ? [ctts] : []));
     const minf = box('minf', vmhd, dinf, stbl);
     const mdia = box('mdia', mdhd, hdlr, minf);
     const trak = box('trak', tkhd, mdia);
