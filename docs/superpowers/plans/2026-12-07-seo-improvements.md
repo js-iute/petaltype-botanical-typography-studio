@@ -44,12 +44,19 @@
 ### 3. Refresh crawl discovery and release
 
 - [x] Set sitemap `<lastmod>` for the homepage and About page to the date actually updated.
-- [ ] Confirm `robots.txt`, canonical URLs, and sitemap URLs agree and remain accessible.
+- [x] Confirm `robots.txt`, canonical URLs, and sitemap URLs agree and remain accessible.
 - [x] Run static HTML/metadata, JSON-LD, sitemap, robots-reference, and diff-scope checks; app/export logic is unchanged.
-- [ ] Commit the SEO-only changes and push to `main` (authorized); inspect the Vercel production deployment and verify live metadata/content.
+- [x] Commit the SEO-only changes and push to `main`; inspect the Vercel production deployment and verify live metadata/content.
 
 ## Review Focus
 
 - Search terms are relevant but may be ambiguous (e.g. “flower text” can mean Unicode decoration). Copy must distinguish PetalType's animated, downloadable artwork.
 - Metadata describes actual user-facing functionality and does not assert ranking or output guarantees.
 - No claims about keyword search volume or ranking position absent Search Console/keyword-planner data.
+
+
+## Release record
+
+- Commit `0307362` deployed to the `petaltype.vercel.app` production alias with Vercel status Ready.
+- Live homepage, About page, `robots.txt`, and `sitemap.xml` returned HTTP 200; page metadata, content, structured data, and sitemap date matched the intended release.
+- Desktop and mobile layouts were reviewed in the browser before release; no app/export logic changed.
